@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write   # needed to publish the Release with the .mrpack
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: chmod +x gradlew && ./gradlew build
+
+      # Publishes the real .mrpack file (not wrapped in a zip) on the repo's Releases page.
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: The Watcher (latest build)
+          body: |
+            **Modrinth App:** download `The-Watcher-1.0.0.mrpack` below, then in the Modrinth App click **+** → **From file** and pick it (or drag it onto the app).
+            **Other launchers:** put `the-watcher-1.0.0.jar` plus Fabric API (1.21.1) in your mods folder.
+          files: |
+            build/distributions/*.mrpack
+            build/libs/*.jar
