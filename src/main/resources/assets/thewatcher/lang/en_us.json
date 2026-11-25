@@ -1,0 +1,6 @@
+{
+  "entity.thewatcher.watcher": "The Watcher",
+  "item.thewatcher.watcher_spawn_egg": "Watcher Spawn Egg",
+  "gamerule.watcherEnabled": "The Watcher: horror events",
+  "gamerule.watcherGriefing": "The Watcher: may put out torches, open doors and touch your hotbar"
+}
