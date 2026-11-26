@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "thewatcher",
+  "version": "${version}",
+  "name": "The Watcher",
+  "description": "Something has been watching you since your first night. It is patient. It is getting closer.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.thewatcher.TheWatcher"],
+    "client": ["com.thewatcher.client.TheWatcherClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
